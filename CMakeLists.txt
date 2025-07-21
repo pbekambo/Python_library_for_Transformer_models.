@@ -1,10 +1,4 @@
-cmake_minimum_required(VERSION 3.7)
-
-# Set policy for setting the MSVC runtime library for static MSVC builds
-if(POLICY CMP0091)
-  cmake_policy(SET CMP0091 NEW)
-endif()
-
+cmake_minimum_required(VERSION 3.10)
 project(ctranslate2)
 
 option(WITH_MKL "Compile with Intel MKL backend" ON)
@@ -22,6 +16,9 @@ option(BUILD_TESTS "Compile the tests" OFF)
 option(BUILD_SHARED_LIBS "Build shared libraries" ON)
 option(WITH_TENSOR_PARALLEL "Compile with NCCL and MPI backend" OFF)
 option(WITH_FLASH_ATTN "Compile with Flash Attention 2" OFF)
+
+MESSAGE(STATUS "Compiler Id: ${CMAKE_CXX_COMPILER_ID}")
+MESSAGE(STATUS "Compiler Version: ${CMAKE_CXX_COMPILER_VERSION}")
 
 if(ENABLE_PROFILING)
   message(STATUS "Enable profiling support")
